@@ -6,12 +6,11 @@
 #include "definitions.hpp"
 #include "System.hpp"
 #include "Planet.hpp"
-
+#include "2body.hpp"
 using namespace std;
 
 
-valarray<double>rhs_2Body(double t,valarray<double>yvec) {
-    
+std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double> yvec) {
     double x_s = yvec[0];
     double y_s = yvec[1];
     double vx_s = yvec[2];
@@ -20,24 +19,22 @@ valarray<double>rhs_2Body(double t,valarray<double>yvec) {
     double y_p = yvec[5];
     double vx_p = yvec[6];
     double vy_p = yvec[7];
-    
+
     double dx = x_p - x_s;
     double dy = y_p - y_s;
-    double r = sqrt(dx*dx + dy*dy);
+    double r = std::sqrt(dx * dx + dy * dy);
 
-    valarray<double> rhs(8);
-
+    std::valarray<double> rhs(8);
     rhs[0] = vx_s;
     rhs[1] = vy_s;
-    rhs[2] = (G_SI / (r*r*r)) * M_earth * (dx);
-    rhs[3] = (G_SI / (r*r*r)) * M_earth * (dy);
+    rhs[2] = (G_SI / (r * r * r)) * M_earth * dx;
+    rhs[3] = (G_SI / (r * r * r)) * M_earth * dy;
     rhs[4] = vx_p;
     rhs[5] = vy_p;
-    rhs[6] = -(G_SI / (r*r*r)) * M_sun * (dx);
-    rhs[7] = -(G_SI / (r*r*r)) * M_sun * (dy);
+    rhs[6] = -(G_SI / (r * r * r)) * M_sun * dx;
+    rhs[7] = -(G_SI / (r * r * r)) * M_sun * dy;
 
     return rhs;
-
 }
 
 
@@ -63,31 +60,4 @@ valarray<double> RungeKutta4(double t0,
     }
 
     return y;
-}
-
-
-int main(int argc, char* argv[]) {
-
-    if (argc != 3) {
-    return 1;
-}
-
-    double h = atof(argv[1]);
-    int N = atoi(argv[2]);
-
-    double t0 = 0.0;
-    double tf = N * h;
-
-    valarray<double> IC = {
-        0.0, 0.0, 0.0, 0.0, 0.0, Y0_EARTH, VX0_EARTH, 0.0
-    };
-
-
-    for (int i = 0; i < N; i++) {
-        cout << IC[4] << " " << IC[5] << endl;
-        IC = RungeKutta4(t0, IC, h, t0 + h);
-
-        t0 += h;
-    }
-    return 0;
 }

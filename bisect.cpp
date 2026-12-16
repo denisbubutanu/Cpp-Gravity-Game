@@ -1,6 +1,5 @@
 #include <iostream>
 #include <cmath>
-
 #include "root_finder.hpp"
 
 using namespace std;

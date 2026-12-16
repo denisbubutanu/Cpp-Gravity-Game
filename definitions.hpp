@@ -1,5 +1,5 @@
-#ifndef definitions_H_
-#define definitions_H_
+#ifndef definitions_HPP
+#define definitions_HPP
 
 #include <cassert>
 #include <iostream>
@@ -88,7 +88,9 @@ const double VY0_JUP = -13058.4;
 
 
 /* Function prototypes */
- 
+
+void print_valarray(const std::valarray<double>& v);
+
 /* Functions for numerical interpolation */
 int locate(valarray<double>& xi, double x, bool uniform=true);
 double Lagrange_Nk(int k, valarray<double>& xi, double x);

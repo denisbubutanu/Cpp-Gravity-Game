@@ -41,7 +41,6 @@ void Planet::printInfo() {
 double Planet::distance_to_point(valarray<double> x) {
     valarray<double> difference = X - x;
     double r = sqrt((difference * difference).sum());
-    cout << "distance to point is " << r << endl;
     return r;
 }
 
