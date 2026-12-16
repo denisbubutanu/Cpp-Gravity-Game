@@ -17,7 +17,7 @@ Planet saturn("Saturn", M_saturn, R_saturn, OR_saturn, {6, 6, 6}, {3, 6, 1});
 Planet uranus("Uranus", M_uranus, R_uranus, OR_uranus, {7, 7, 7}, {3, 6, 1});
 Planet neptune("Neptune", M_neptune, R_neptune, OR_neptune, {8, 8, 8}, {3, 6, 1});
 
-int main(int argc, char* argv[]) {
+int main() {
     Planet earth("Earth", M_earth, R_earth, OR_earth, {3.0, 3.0, 3.0}, {3.0, 6.0, 1.0});
     earth.printInfo();
     const std::valarray<double> point = {0.1, 1.7, 2.4};
