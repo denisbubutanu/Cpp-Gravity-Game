@@ -1,0 +1,32 @@
+[
+{
+  "directory": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -I\"C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game\" -g -std=gnu++20 -Wall -Wextra -o CMakeFiles\\planet_sim.dir\\main.cpp.obj -c \"C:\\Work\\Year 3\\Numerical Programming in C and C++\\Cpp-Gravity-Game\\main.cpp\"",
+  "file": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/main.cpp",
+  "output": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/planet_sim.dir/main.cpp.obj"
+},
+{
+  "directory": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -I\"C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game\" -g -std=gnu++20 -Wall -Wextra -o CMakeFiles\\planet_sim.dir\\Planet.cpp.obj -c \"C:\\Work\\Year 3\\Numerical Programming in C and C++\\Cpp-Gravity-Game\\Planet.cpp\"",
+  "file": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/Planet.cpp",
+  "output": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/planet_sim.dir/Planet.cpp.obj"
+},
+{
+  "directory": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -I\"C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game\" -g -std=gnu++20 -Wall -Wextra -o CMakeFiles\\planet_sim.dir\\2body.cpp.obj -c \"C:\\Work\\Year 3\\Numerical Programming in C and C++\\Cpp-Gravity-Game\\2body.cpp\"",
+  "file": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/2body.cpp",
+  "output": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/planet_sim.dir/2body.cpp.obj"
+},
+{
+  "directory": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -I\"C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game\" -g -std=gnu++20 -Wall -Wextra -o CMakeFiles\\planet_sim.dir\\rk4.cpp.obj -c \"C:\\Work\\Year 3\\Numerical Programming in C and C++\\Cpp-Gravity-Game\\rk4.cpp\"",
+  "file": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/rk4.cpp",
+  "output": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/planet_sim.dir/rk4.cpp.obj"
+},
+{
+  "directory": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -I\"C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game\" -g -std=gnu++20 -Wall -Wextra -o CMakeFiles\\planet_sim.dir\\System.cpp.obj -c \"C:\\Work\\Year 3\\Numerical Programming in C and C++\\Cpp-Gravity-Game\\System.cpp\"",
+  "file": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/System.cpp",
+  "output": "C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/planet_sim.dir/System.cpp.obj"
+}
+]
