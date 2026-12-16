@@ -1,3 +1,0 @@
-C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/planet_sim.dir
-C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/edit_cache.dir
-C:/Work/Year 3/Numerical Programming in C and C++/Cpp-Gravity-Game/build/CMakeFiles/rebuild_cache.dir
