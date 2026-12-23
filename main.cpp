@@ -32,26 +32,18 @@ int main() {
     print_valarray(sys.get_barycenter_position());
     print_valarray(sys.get_barycenter_velocity());
     print_valarray(sys.gravity_at_point({15.4, 65.42, 12.21}));
-    */
-   std::valarray<double> state = {0.0, 0.0, 0.0, 0.0, 0.0, Y0_EARTH, VX0_EARTH, 0.0};
-   double t = 0.0;
-   double h = 10000;
-   int N = 10000;
+    std::valarray<double> state = {0.0, 0.0, 0.0, 0.0, 0.0, Y0_EARTH, VX0_EARTH, 0.0};
+    double t = 0.0;
+    double h = 10000;
+    int N = 10000;
 
     for (int i = 0; i < N; ++i) {
         std::cout << state[4] << " " << state[5] << "\n";
         state = RungeKutta4(t, state, h, t + h, rhs_2Body);
         t += h;
     }
-<<<<<<< HEAD:Gravity Game code/main.cpp
-
-    return 0;
-}
-    /*
-=======
     */
    
->>>>>>> ccff6751fcef2f59637e5d4d1eba0951f0009c41:main.cpp
     std::valarray<double> state = {0.0, 0.0, 0.0, 0.0, 0.0, Y0_EARTH, VX0_EARTH, 0.0};
     double t = 0.0;
     double h = 10000;
@@ -61,12 +53,6 @@ int main() {
         state = Leapfrog(t, state, h, t+h, rhs_2Body);
         t += h;
     }
-<<<<<<< HEAD:Gravity Game code/main.cpp
-=======
     
->>>>>>> ccff6751fcef2f59637e5d4d1eba0951f0009c41:main.cpp
     return 0;
 }
-    */
-
-
