@@ -1,4 +1,4 @@
-## Gravity puzzle game (as of now thats what im going with)
+## Gravity puzzle game
 
 started as uni coursework to test cpp knowledge, had habitable zones, etc
 
