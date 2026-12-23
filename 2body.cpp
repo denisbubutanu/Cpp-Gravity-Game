@@ -10,7 +10,7 @@
 using namespace std;
 
 
-std::valarray<double> rhs_2Body([[mayhaps_unused]] double t, std::valarray<double> yvec) {
+std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double> yvec) {
     double x_s = yvec[0];
     double y_s = yvec[1];
     double vx_s = yvec[2];
