@@ -3,17 +3,18 @@
 #include <valarray>
 #include "definitions.hpp"
 #include "leapfrog.hpp"
+#include "System.hpp"
 using namespace std;
-
 
 std::valarray<double> Leapfrog(double t,
                                   std::valarray<double> current_state,
                                   double increment,
                                   [[maybe_unused]] double tf,
-                                  RhsFunc rhs) {
+                                  RhsFunc rhs,
+                                  System& sys) {
     const double dt = increment;
 
-    std::valarray<double> a0 = rhs(t, current_state);
+    std::valarray<double> a0 = rhs(t, current_state, sys);
     current_state[3] += 0.5 * a0[3] * dt; // vx_s
     current_state[4] += 0.5 * a0[4] * dt; // vy_s
     current_state[5] += 0.5 * a0[5] * dt; // vz_s
@@ -28,7 +29,7 @@ std::valarray<double> Leapfrog(double t,
     current_state[7] += current_state[10] * dt; // y_p
     current_state[8] += current_state[11] * dt; // z_p
 
-    std::valarray<double> a1 = rhs(t + dt, current_state);
+    std::valarray<double> a1 = rhs(t + dt, current_state, sys);
     current_state[3] += 0.5 * a1[3] * dt; // vx_s
     current_state[4] += 0.5 * a1[4] * dt; // vy_s
     current_state[5] += 0.5 * a1[5] * dt; // vz_s

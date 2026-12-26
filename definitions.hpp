@@ -6,6 +6,7 @@
 #include <valarray>
 #include <vector>
 #include <cmath>
+#include "System.hpp"
 
 using namespace std;
 /* Definitions of constants */
@@ -16,6 +17,8 @@ using namespace std;
 #define R_sun (6.957E+8)
 // Solar temperature in K
 #define T_sun (5775.0)
+// Solar luminosity in watts
+#define L_sun (3.828E+26)
 // Newton's constant in SI units (m^3/kg/s^2)
 #define G_SI (6.67430E-11)
 // Astronomical Units (AU) in meters
