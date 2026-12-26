@@ -56,7 +56,7 @@ int main() {
     
     std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
                         0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
-                        0.0 /* x_p */, Y0_EARTH /* y_p */, 0.0 /* z_p */,
+                        Y0_EARTH /* x_p */, Y0_EARTH /* y_p */, Y0_EARTH /* z_p */,
                            VX0_EARTH /* vx_p */, 0.0 /* vy_p */, VX0_EARTH /* vz_p */};
                            
     double t = 0.0;
