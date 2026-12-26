@@ -9,6 +9,17 @@
 
 using namespace std;
 
+namespace my_math {
+
+    template <typename T>
+    inline auto safe_log10(T x) {
+        if (x <= static_cast<T>(0)) {
+            return static_cast<decltype(std::log10(x))>(0);
+        }
+        return std::log10(x);
+    }
+}
+
 /* Definitions of constants */
  
 // Solar mass in kg

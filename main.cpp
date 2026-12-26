@@ -33,40 +33,40 @@ int main() {
     print_valarray(sys.get_barycenter_velocity());
     print_valarray(sys.gravity_at_point({15.4, 65.42, 12.21}));
     */
-    std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
-                        0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
-                        0.0 /* x_p */, Y0_EARTH /* y_p */, 0.0 /* z_p */,
-                           VX0_EARTH /* vx_p */, 0.0 /* vy_p */, VX0_EARTH /* vz_p */};
+    // std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
+    //                    0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
+    //                    0.0 /* x_p */, Y0_EARTH /* y_p */, 0.0 /* z_p */,
+    //                       VX0_EARTH /* vx_p */, 0.0 /* vy_p */, VX0_EARTH /* vz_p */};
 
-    
+    /*
     double t = 0.0;
     double h = 10000;
     int N = 10000;
 
     for (int i = 0; i < N; ++i) {
-        std::cout << state[6] << " " << state[7] << " " << state[8] << "\n";
+        std::cout << my_math::safe_log10(state[6]) << " " << my_math::safe_log10(state[7]) << " " << my_math::safe_log10(state[7]) << "\n";
         state = RungeKutta4(t, state, h, t + h, rhs_2Body);
         t += h;
     }
 
     return 0;
 }
+    */
     
     
-    // std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
-    //                            0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
-    //                            0.0 /* x_p */, Y0_EARTH /* y_p */, 0.0 /* z_p */,
-    //                            VX0_EARTH /* vx_p */, 0.0 /* vy_p */, VX0_EARTH /* vz_p */};
-    /*
+    std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
+                        0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
+                        0.0 /* x_p */, Y0_EARTH /* y_p */, 0.0 /* z_p */,
+                           VX0_EARTH /* vx_p */, 0.0 /* vy_p */, VX0_EARTH /* vz_p */};
+                           
     double t = 0.0;
     double h = 10000;
     int N = 10000;
     for (int i = 0; i < N; ++i) {
-        std::cout << state[6] << " " << state[7] << " " << state[8] << "\n";
+        std::cout << my_math::safe_log10(state[6]) << " " << my_math::safe_log10(state[7]) << " " << my_math::safe_log10(state[8]) << "\n";
         state = Leapfrog(t, state, h, t+h, rhs_2Body);
         t += h;
     }
     
     return 0;
 }
-    */
