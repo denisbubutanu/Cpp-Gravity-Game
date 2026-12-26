@@ -9,7 +9,7 @@
 
 using namespace std;
 /* Definitions of constants */
- 
+
 // Solar mass in kg
 #define M_sun (1.989E+30)
 // Solar radius in m
@@ -21,65 +21,103 @@ using namespace std;
 // Astronomical Units (AU) in meters
 #define AU_IN_M (149597870700.0)
 
+/*
+Note, the values of the orbital radii and speeds around the Sun 
+below have been taken at the perihelion of the orbit. Also note 
+that the orbital inclination relative to the Sun's equator
+has been taken in radians.
+*/
+
 // Mercury's radius in meters
 #define R_mercury (2.440E+6)
 // Mercury's mass in kg
 #define M_mercury (3.301E+23)
 // Mercury's orbital radius in m
-#define OR_mercury (5.791E+10)
+#define OR_mercury (4.60E+10)
+// Mercury's speed around the Sun
+#define VXO_mercury (58970)
+// Mercury's orbital inclination
+#define OI_mercury (0.0590)
 
-// Venus's radius in meters
+// Venus' radius in meters
 #define R_venus (6.052E+6)
-// Venus's mass in kg
+// Venus' mass in kg
 #define M_venus (4.867E+24)
-// Venus's orbital radius in m
-#define OR_venus (1.082E+11)
+// Venus' orbital radius in m
+#define OR_venus (1.075E+11)
+// Venus' speed around the Sun
+#define VXO_venus (35260)
+// Venus' orbital inclination
+#define OI_venus (0.0674)
 
 // Earth's radius in meters
 #define R_earth (6.371E+6)
 // Earth's mass in kg
 #define M_earth (5.972E+24)
 // Earth's orbital radius in m
-#define OR_earth (1.496E+11)
+#define OR_earth (1.471E+11)
+// Earth's speed around the Sun
+#define VXO_earth (30300)
+// Earth' orbital inclination
+#define OI_earth (0.1253)
 
-// Mars's radius in meters
+// Mars' radius in meters
 #define R_mars (3.390E+6)
 // Mars' mass in kg
 #define M_mars (6.417E+23)
-// Mars's orbital radius in m
-#define OR_mars (2.280E+11)
+// Mars' orbital radius in m
+#define OR_mars (2.067E+11)
+// Mars' speed around the Sun
+#define VXO_mars (26500)
+// Mars' orbital inclination
+#define OI_mars (0.0970)
 
 // Jupiter's radius in meters
 #define R_jupiter (6.991E+7)
 // Jupiter's mass in kg
 #define M_jupiter (1.898E+27)
 // Jupiter's orbital radius in m
-#define OR_jupiter (7.785E+11)
+#define OR_jupiter (7.406E+11)
+// Jupiter's speed around the Sun
+#define VXO_jupiter (13720)
+// Jupiter's orbital inclination
+#define OI_jupiter (0.106)
+
 
 // Saturn's radius in meters
 #define R_saturn (5.923E+7)
 // Saturn's mass in kg
 #define M_saturn (5.683E+26)
 // Saturn's orbital radius in m
-#define OR_saturn (1.434E+12)
+#define OR_saturn (1.358E+12)
+// Saturn's speed around the Sun
+#define VXO_saturn (10140)
+// Saturn's orbital inclination
+#define OI_saturn (0.0961)
 
 // Uranus's radius in meters
 #define R_uranus (2.536E+7)
 // Uranus's mass in kg
 #define M_uranus (8.681E+25)
 // Uranus's orbital radius in m
-#define OR_uranus (2.871E+12)
+#define OR_uranus (2.733E+12)
+// Uranus's speed around the Sun
+#define VXO_uranus (7130)
+// Uranus's orbital inclination
+#define OI_uranus (0.113)
 
 // Neptune's radius in meters
 #define R_neptune (2.462E+7)
 // Neptune's mass in kg
 #define M_neptune (1.024E+26)
 // Neptune's orbital radius in m
-#define OR_neptune (4.515E+12)
+#define OR_neptune (4.471E+12)
+// Neptune's speed around the Sun
+#define VXO_neptune (5470)
+// Neptune's orbital inclination
+#define OI_neptune (0.112)
 
 
-const double Y0_EARTH = AU_IN_M;
-const double VX0_EARTH = 29789.1;
 const double X0_JUP = 0.0;
 const double Y0_JUP = -OR_jupiter;
 const double VX0_JUP = 0.0;
