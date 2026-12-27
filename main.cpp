@@ -26,30 +26,44 @@ int main() {
 
     list<Planet> sys_planetlist = {mercury, venus, earth, mars, jupiter, saturn, uranus, neptune};
     System sys("Solar System", "Sun", M_sun, R_sun, T_sun, L_sun, {0, 0, 0}, {10000, 5250, 7170}, sys_planetlist);
+    System& sys_ref = sys;
 
-    std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
-                                0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
-                                0.0 /* x_p */, OR_earth * cos(OI_earth) /* y_p */, OR_earth * sin(OI_earth) /* z_p */,
-                                VXO_earth /* vx_p */, 0.0 /* vy_p */, 0.0 /* vz_p */};
+    //std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
+    //                            0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
+    //                            0.0 /* x_p */, OR_earth * cos(OI_earth) /* y_p */, OR_earth * sin(OI_earth) /* z_p */,
+    //                            VXO_earth /* vx_p */, 0.0 /* vy_p */, 0.0 /* vz_p */};
 
     
     double t = 0.0;
     double h = 10000;
     int N = 10000;
 
+    std::valarray<double> state((sys.planetList.size() + 1) * 6);
+        state[0] = 0.0;
+        state[1] = 0.0;
+        state[2] = 0.0;
+        state[3] = 0.0;
+        state[4] = 0.0;
+        state[5] = 0.0;
+        int i = 1;
+        for (Planet planet : sys.planetList) {
+                state[i + 5] = planet.X[0];
+                state[i + 6] = planet.X[1];
+                state[i + 7] = planet.X[2];
+                state[i + 8] = planet.V[0];
+                state[i + 9] = planet.V[1];
+                state[i + 10] = planet.V[2];
+                i += 6;
+                if (i >= (((sys.planetList.size() + 1) * 6) - 10)) {
+                    break;
+                }
+            }
 
-    for (Planet planet : sys.planetList) {
-        std::valarray<double> state = {0.0 /* x_s */ , 0.0 /* y_s */, 0.0 /* z_s */, 
-                                    0.0 /* vx_s */, 0.0 /* vy_s */, 0.0 /* vz_s */, 
-                                    0.0 /* x_p */, planet.X[1] /* y_p */, planet.X[2] /* z_p */,
-                                    planet.V[0] /* vx_p */, 0.0 /* vy_p */, 0.0 /* vz_p */};
-        
         for (int i = 0; i < N; ++i) {
-            std::cout << (state[6] / OR_earth) << " " << (state[7] / OR_earth) << " " << (state[8] / OR_earth) << "\n";
-            //state = RungeKutta4(t, state, h, t + h, rhs_2Body);
-            state = Leapfrog(t, state, h, t+h, rhs_2Body, sys);
+            std::cout << (state[18] / OR_earth) << " " << (state[19] / OR_earth) << " " << (state[20] / OR_earth) << "\n";
+            //state = RungeKutta4(t, state, h, t + h, rhs_2Body, sys_ref);
+            state = Leapfrog(t, state, h, t+h, rhs_2Body, sys_ref);
             t += h;
         }
-    }
     return 0;
 }

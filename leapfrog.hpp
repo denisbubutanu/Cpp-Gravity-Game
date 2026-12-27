@@ -1,7 +1,7 @@
 #ifndef LEAPFROG_HPP
 #define LEAPFROG_HPP
-#include <valarray>
 #include "System.hpp"
+#include <valarray>
 
 using RhsFunc = std::valarray<double>(*)(double, std::valarray<double>, System&);
 

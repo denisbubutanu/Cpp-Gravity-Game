@@ -6,7 +6,8 @@
 #include <valarray>
 #include <vector>
 #include <cmath>
-#include "System.hpp"
+
+struct System;
 
 using namespace std;
 /* Definitions of constants */
@@ -152,9 +153,9 @@ bool is_habitable(double starLum, double starTemp, double planetMass, double orb
 
 /* Functions for the ODE solver */
 void printVec(const valarray<double> v);
-valarray<double> rhs(double t, const valarray<double> yvec);
-valarray<double> rhs2Body(double t, const valarray<double> yvec);
-valarray<double> rhsNBody(double t, const valarray<double> yvec);
+valarray<double> rhs(double t, const valarray<double> yvec, System& sys);
+valarray<double> rhs2Body(double t, const valarray<double> yvec, System& sys);
+valarray<double> rhsNBody(double t, const valarray<double> yvec, System& sys);
 valarray<double> RungeKutta4(double t0, valarray<double> y0, double h, double tf);
 
 #endif

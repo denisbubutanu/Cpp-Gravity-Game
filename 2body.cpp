@@ -6,7 +6,6 @@
 #include "definitions.hpp"
 #include "Planet.hpp"
 #include "2body.hpp"
-#include "System.hpp"
 #include <list>
 
 using namespace std;
@@ -33,7 +32,7 @@ std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double>
     double r = std::sqrt(dx * dx + dy * dy + dz * dz);
 
 
-    std::valarray<double> rhs(12);
+    std::valarray<double> rhs;
     rhs[0] = vx_star;
     rhs[1] = vy_star;
     rhs[2] = vz_star;

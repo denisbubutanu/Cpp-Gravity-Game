@@ -10,7 +10,7 @@ std::valarray<double> Leapfrog(double t,
                                   std::valarray<double> current_state,
                                   double increment,
                                   [[maybe_unused]] double tf,
-                                  RhsFunc rhs,
+                                  RhsFunc rhs, 
                                   System& sys) {
     const double dt = increment;
 
