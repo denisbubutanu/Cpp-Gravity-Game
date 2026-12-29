@@ -8,6 +8,7 @@
 #include <iostream>
 #include <valarray>
 #include <cmath>
+#include <variant>
 
 
 int main() {
@@ -39,12 +40,12 @@ int main() {
     int N = 10000;
 
     std::valarray<double> state((sys.planetList.size() + 1) * 6);
-        state[0] = 0.0;
-        state[1] = 0.0;
-        state[2] = 0.0;
-        state[3] = 0.0;
-        state[4] = 0.0;
-        state[5] = 0.0;
+        state[0] = sys.star_X[0];
+        state[1] = sys.star_X[1];
+        state[2] = sys.star_X[2];
+        state[3] = sys.star_V[0];
+        state[4] = sys.star_V[1];
+        state[5] = sys.star_V[2];
         int i = 1;
         for (Planet planet : sys.planetList) {
                 state[i + 5] = planet.X[0];
