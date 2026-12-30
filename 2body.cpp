@@ -15,31 +15,6 @@ std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double>
     double x_star = yvec[0];
     double y_star = yvec[1];
     double z_star = yvec[2];
-    double vx_star = yvec[3];
-    double vy_star = yvec[4];
-    double vz_star = yvec[5];
-
-    string x_;
-    string y_;
-    string z_;
-    string vx_;
-    string vy_;
-    string vz_;
-    int i = 1;
-/*
-    for (Planet planet : sys.planetList) {
-        x_ + planet.name = yvec[i + 5];
-        y_ + planet.name = yvec[i + 6];
-        z_ + planet.name = yvec[i + 7];
-        vx_ + planet.name = yvec[i + 8];
-        vy_ + planet.name = yvec[i + 9];
-        vz_ + planet.name = yvec[i + 10];
-        i += 6;
-        if (i >= (((sys.planetList.size() + 1) * 6) - 10)) {
-            break;
-        }
-    }
-*/
 
     std::valarray<double> rhs((sys.planetList.size() + 1) * 6);
 
@@ -60,7 +35,7 @@ std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double>
     }
 
 
-    for (int i = 9; i <= (sys.planetList.size() + 1) * 6; i += 6) {
+    for (int i = 9; i <= (sys.planetList.size() + 1) * 6; i += 6) { // the second argument probably needs tuning
         for (Planet planet : sys.planetList) {
             Planet current_planet = planet;
                 double dx = current_planet.X[0]- x_star;
