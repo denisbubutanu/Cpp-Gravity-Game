@@ -2,7 +2,7 @@
 #include "definitions.hpp"
 #include "System.hpp"
 #include "rk4.hpp"
-#include "2body.hpp"
+#include "Nbody.hpp"
 #include "leapfrog.hpp"
 #include <list>
 #include <iostream>
@@ -37,8 +37,8 @@ int main() {
 
     
     double t = 0.0;
-    double h = 10000;
-    int N = 10000;
+    double h = 43200;
+    int N = 123000;
 
     std::valarray<double> state((sys.planetList.size() + 1) * 6);
     sys.star_V -= centre_drift;
@@ -48,7 +48,7 @@ int main() {
     state[3] = sys.star_V[0];
     state[4] = sys.star_V[1];
     state[5] = sys.star_V[2];
-    int i = 1;
+    std::size_t i = 1;
     for (Planet& planet : sys.planetList) {
         planet.V -= centre_drift;
         state[i + 5] = planet.X[0];
@@ -64,7 +64,9 @@ int main() {
     }
 
     for (int i = 0; i < N; ++i) {
-        std::cout << (state[18] - state[0]) / OR_earth << " "<< (state[19] - state[1]) / OR_earth << " "<< (state[20] - state[2]) / OR_earth << "\n";
+        if (i % 10 == 0) {
+            std::cout << (state[6] - state[0]) / OR_earth << " "<< (state[7] - state[1]) / OR_earth << " "<< (state[8] - state[2]) / OR_earth << "\n";
+        }
         //state = RungeKutta4(t, state, h, t + h, rhs_2Body, sys_ref);
         state = Leapfrog(t, state, h, t+h, rhs_2Body, sys_ref);
         t += h;

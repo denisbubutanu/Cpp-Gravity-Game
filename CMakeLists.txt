@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(planet_sim
     main.cpp
     Planet.cpp
-    2body.cpp
+    Nbody.cpp
     rk4.cpp 
     System.cpp
     leapfrog.cpp
