@@ -10,7 +10,7 @@
 
 using namespace std;
 
-std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double> yvec, System& sys) {
+std::valarray<double> rhs_NBody([[maybe_unused]] double t, std::valarray<double> yvec, System& sys) {
 
     double x_star = yvec[0];
     double y_star = yvec[1];
@@ -19,7 +19,7 @@ std::valarray<double> rhs_2Body([[maybe_unused]] double t, std::valarray<double>
     std::valarray<double> rhs((sys.planetList.size() + 1) * 6);
 
     // sets up half of the rhs, the ones that are just the velocity
-    for (int i = 0; i < (sys.planetList.size() + 1) * 6; i += 6) {
+    for (std::size_t i = 0; i < (sys.planetList.size() + 1) * 6; i += 6) {
         rhs[i] = yvec[i + 3];
         rhs[i + 1] = yvec[i + 4];
         rhs[i + 2] = yvec[i + 5];

@@ -4,6 +4,6 @@
 
 #include <valarray>
 
-std::valarray<double> rhs_2Body(double t, std::valarray<double> yvec, System& sys);
+std::valarray<double> rhs_NBody(double t, std::valarray<double> yvec, System& sys);
 
 #endif

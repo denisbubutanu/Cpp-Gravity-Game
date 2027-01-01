@@ -9,6 +9,7 @@
 #include <valarray>
 #include <cmath>
 #include <variant>
+#include <fstream>
 
 
 int main() {
@@ -63,13 +64,24 @@ int main() {
         }
     }
 
-    for (int i = 0; i < N; ++i) {
-        if (i % 10 == 0) {
-            std::cout << (state[6] - state[0]) / OR_earth << " "<< (state[7] - state[1]) / OR_earth << " "<< (state[8] - state[2]) / OR_earth << "\n";
+    const std::valarray<double> initialState = state;
+
+    std::size_t id = 6;
+    for (Planet& planet : sys.planetList) {
+        std::ofstream datFile;
+        datFile.open("leapfrog3d" + planet.name + ".dat");
+        for (int i = 0; i < N; ++i) {
+            if (i % 10 == 0) {
+                datFile << (state[id] - state[0]) / OR_earth << " "<< (state[id + 1] - state[1]) / OR_earth << " "<< (state[id + 2] - state[2]) / OR_earth << "\n";
+            }
+            //state = RungeKutta4(t, state, h, t + h, rhs_NBody, sys_ref);
+            state = Leapfrog(t, state, h, t + h, rhs_NBody, sys_ref);
+            t += h;
         }
-        //state = RungeKutta4(t, state, h, t + h, rhs_2Body, sys_ref);
-        state = Leapfrog(t, state, h, t+h, rhs_2Body, sys_ref);
-        t += h;
+        datFile.close();
+        id += 6;
+        t = 0.0;
+        state = initialState;
     }
-return 0;
+    return 0;
 }
