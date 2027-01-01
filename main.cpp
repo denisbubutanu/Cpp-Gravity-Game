@@ -10,6 +10,7 @@
 #include <cmath>
 #include <variant>
 #include <fstream>
+#include <vector>
 
 
 int main() {
@@ -37,6 +38,7 @@ int main() {
     //                            VXO_earth /* vx_p */, 0.0 /* vy_p */, 0.0 /* vz_p */};
 
     
+
     double t = 0.0;
     double h = 43200;
     int N = 123000;
@@ -49,39 +51,54 @@ int main() {
     state[3] = sys.star_V[0];
     state[4] = sys.star_V[1];
     state[5] = sys.star_V[2];
-    std::size_t i = 1;
+    std::size_t i = 6;
     for (Planet& planet : sys.planetList) {
         planet.V -= centre_drift;
-        state[i + 5] = planet.X[0];
-        state[i + 6] = planet.X[1];
-        state[i + 7] = planet.X[2];
-        state[i + 8] = planet.V[0];
-        state[i + 9] = planet.V[1];
-        state[i + 10] = planet.V[2];
+        state[i] = planet.X[0];
+        state[i + 1] = planet.X[1];
+        state[i + 2] = planet.X[2];
+        state[i + 3] = planet.V[0];
+        state[i + 4] = planet.V[1];
+        state[i + 5] = planet.V[2];
         i += 6;
-        if (i >= (((sys.planetList.size() + 1) * 6) - 10)) {
-            break;
-        }
     }
 
-    const std::valarray<double> initialState = state;
 
-    std::size_t id = 6;
+
+    /* The code snippet below is what I used to show how rk4 deforms and eventually EJECTS earth from the Sun's orbit. 
+    It is around 158 orbits and 19 steps. Obviously as the spiral gets closer to Earth, rk4 fits in more orbits as Earth loses energy.
+    Eventually it gets too close to the Sun as it is losing energy, where eventually the gravitational forces increase and the Earth is flung out.
+    double h = 1658000; 
+    int N = 3000;
+
+    for (int i = 0; i < N; ++i) {
+        std::cout << (state[18] - state[0]) / OR_earth << " "<< (state[19] - state[1]) / OR_earth << " "<< (state[20] - state[2]) / OR_earth << "\n";
+        state = RungeKutta4(t, state, h, t + h, rhs_NBody, sys_ref);
+        //state = Leapfrog(t, state, h, t+h, rhs_NBody, sys_ref);
+        t += h;
+    }
+return 0;
+}
+*/
+
+
+
+
+    std::vector<std::ofstream> datFiles;
     for (Planet& planet : sys.planetList) {
-        std::ofstream datFile;
-        datFile.open("leapfrog3d" + planet.name + ".dat");
-        for (int i = 0; i < N; ++i) {
-            if (i % 10 == 0) {
-                datFile << (state[id] - state[0]) / OR_earth << " "<< (state[id + 1] - state[1]) / OR_earth << " "<< (state[id + 2] - state[2]) / OR_earth << "\n";
+        datFiles.emplace_back("leapfrog3d" + planet.name + ".dat");
+    }
+    for (int i = 0; i < N; ++i) {
+        if (i % 10 == 0) {
+            std::size_t id = 6;
+            for (std::ofstream& file : datFiles) {
+                file << (state[id] - state[0]) / OR_earth << " " << (state[id + 1] - state[1]) / OR_earth << " " << (state[id + 2] - state[2]) / OR_earth << "\n";
+                id += 6; 
             }
-            //state = RungeKutta4(t, state, h, t + h, rhs_NBody, sys_ref);
-            state = Leapfrog(t, state, h, t + h, rhs_NBody, sys_ref);
-            t += h;
         }
-        datFile.close();
-        id += 6;
-        t = 0.0;
-        state = initialState;
+        //state = RungeKutta4(t, state, h, t + h, rhs_NBody, sys_ref);
+        state = Leapfrog(t, state, h, t + h, rhs_NBody, sys_ref);
+        t += h;
     }
     return 0;
 }
